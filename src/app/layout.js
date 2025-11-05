@@ -11,13 +11,13 @@ export default function RootLayout({ children }) {
   return (
     <html lang="pt-BR">
       <body>
-        <div className="main-layout">
+        <section className="main-layout">
           <Header />
           <main className="content">
             {children}
           </main>
           <Footer />
-        </div>
+        </section>
       </body>
     </html>
   );
