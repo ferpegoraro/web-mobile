@@ -1,20 +1,74 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './KitsSection.module.css';
+import KitCardCarousel from './KitCardCarousel'; 
 
-export default function KitsSection({ kits = [], sectionId }) {
-  const [selectedKitId, setSelectedKitId] = useState(() => kits[0]?.id ?? null);
+export default function KitsSection({ sectionId }) {
+  const [kits, setKits] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [selectedKitId, setSelectedKitId] = useState(null);
+
+  useEffect(() => {
+    async function fetchKits() {
+      try {
+        const response = await fetch('/api/kits'); 
+        if (!response.ok) {
+          throw new Error('Não foi possível carregar os kits.');
+        }
+        const data = await response.json();
+        setKits(data);
+
+        if (data.length > 0) {
+          setSelectedKitId(data[0].id);
+        }
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchKits();
+  }, []); 
 
   const selectedKit = useMemo(
     () => kits.find((kit) => kit.id === selectedKitId) ?? null,
     [kits, selectedKitId]
   );
 
-  if (!kits.length) {
-    return null;
+  // ... (os estados de loading, error e if (kits.length === 0) permanecem iguais) ...
+  if (loading) {
+    return (
+      <section id={sectionId} className={styles.section}>
+        <header className={styles.sectionHeader}>
+          <h2 id="kits-title" className={styles.sectionTitle}>
+            Escolha o kit perfeito para a sua festa
+          </h2>
+          <p className={styles.sectionSubtitle}>Carregando opções...</p>
+        </header>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section id={sectionId} className={styles.section}>
+        <header className={styles.sectionHeader}>
+          <h2 id="kits-title" className={styles.sectionTitle}>
+            Escolha o kit perfeito para a sua festa
+          </h2>
+          <p className={styles.sectionSubtitle}>Erro ao carregar kits: {error}</p>
+        </header>
+      </section>
+    );
+  }
+
+  if (kits.length === 0) {
+    return null; 
   }
 
   return (
@@ -47,13 +101,8 @@ export default function KitsSection({ kits = [], sectionId }) {
               >
                 <article className={styles.card} role="listitem">
                   <figure className={styles.imageWrapper}>
-                    <Image
-                      src={kit.image}
-                      alt={`Imagem ilustrativa do ${kit.name}`}
-                      width={320}
-                      height={200}
-                      className={styles.image}
-                    />
+                    {/* 2. Substituir o <Image> pelo <KitCardCarousel> */}
+                    <KitCardCarousel images={kit.images} alt={kit.name} />
                   </figure>
 
                   <section className={styles.cardContent}>
@@ -68,6 +117,7 @@ export default function KitsSection({ kits = [], sectionId }) {
           })}
         </section>
 
+        {/* O painel de detalhes da direita continua funcionando como antes */}
         {selectedKit && (
           <aside className={styles.details} aria-live="polite">
             <header className={styles.detailsHeader}>

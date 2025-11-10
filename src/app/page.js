@@ -3,56 +3,8 @@ import Link from 'next/link';
 import KitsSection from '../components/kits/KitsSection';
 import styles from './page.module.css';
 
-const kits = [
-  {
-    id: 'kit-jardim-encantado',
-    name: 'Kit Jardim Encantado',
-    theme: 'Tema feminino',
-    description:
-      'Flores delicadas, tons pastel e uma decoração pensada para transformar qualquer ambiente em um verdadeiro jardim mágico.',
-    price: 'R$ 520',
-    image: '/assets/assets/girl_theme2.png',
-    items: [
-      'Painel floral com 2,5m',
-      'Mesa provençal completa',
-      'Acessórios decorativos temáticos',
-      'Kit de iluminação suave',
-      'Suportes para doces e bolo',
-    ],
-  },
-  {
-    id: 'kit-astronauta',
-    name: 'Kit Pequeno Astronauta',
-    theme: 'Tema masculino',
-    description:
-      'Explore o espaço com uma decoração cheia de estrelas, planetas e elementos interativos para os aventureiros mirins.',
-    price: 'R$ 480',
-    image: '/assets/assets/boy_theme3.png',
-    items: [
-      'Backdrop estelar com 2m',
-      'Mobiliário temático',
-      'Totens de foguete e astronauta',
-      'Iluminação com pontos de LED',
-      'Suportes para brigadeiros e cupcakes',
-    ],
-  },
-  {
-    id: 'kit-arco-iris',
-    name: 'Kit Arco-Íris dos Sonhos',
-    theme: 'Tema neutro',
-    description:
-      'Cores vibrantes, elementos lúdicos e um visual alegre para celebrar com muita energia e personalidade.',
-    price: 'R$ 510',
-    image: '/assets/assets/neutral_theme2.png',
-    items: [
-      'Estrutura com arco orgânico',
-      'Mesa de doces modular',
-      'Tapete temático colorido',
-      'Elementos suspensos decorativos',
-      'Kit completo de display para doces',
-    ],
-  },
-];
+// 1. O ARRAY 'const kits = [...]' FOI REMOVIDO DESTE ARQUIVO.
+// Os dados agora são carregados pelo próprio KitsSection.
 
 export default function Home() {
   return (
@@ -89,7 +41,10 @@ export default function Home() {
         </figure>
       </section>
 
-      <KitsSection sectionId="kits" kits={kits} />
+      {/* 2. O componente agora é chamado SEM a prop 'kits'.
+           Ele buscará seus próprios dados da API.
+      */}
+      <KitsSection sectionId="kits" />
 
       <section className={styles.process}>
         <h2 className={styles.processTitle}>Como funciona a locação</h2>
