@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useMemo, useState, useEffect } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import styles from './KitsSection.module.css';
-import KitCardCarousel from './KitCardCarousel'; 
+import { useMemo, useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import styles from "./KitsSection.module.css";
+import KitCardCarousel from "./KitCardCarousel";
 
 export default function KitsSection({ sectionId }) {
   const [kits, setKits] = useState([]);
@@ -15,9 +15,9 @@ export default function KitsSection({ sectionId }) {
   useEffect(() => {
     async function fetchKits() {
       try {
-        const response = await fetch('/api/kits'); 
+        const response = await fetch("/api/kits");
         if (!response.ok) {
-          throw new Error('Não foi possível carregar os kits.');
+          throw new Error("Não foi possível carregar os kits.");
         }
         const data = await response.json();
         setKits(data);
@@ -33,7 +33,7 @@ export default function KitsSection({ sectionId }) {
     }
 
     fetchKits();
-  }, []); 
+  }, []);
 
   const selectedKit = useMemo(
     () => kits.find((kit) => kit.id === selectedKitId) ?? null,
@@ -61,14 +61,16 @@ export default function KitsSection({ sectionId }) {
           <h2 id="kits-title" className={styles.sectionTitle}>
             Escolha o kit perfeito para a sua festa
           </h2>
-          <p className={styles.sectionSubtitle}>Erro ao carregar kits: {error}</p>
+          <p className={styles.sectionSubtitle}>
+            Erro ao carregar kits: {error}
+          </p>
         </header>
       </section>
     );
   }
 
   if (kits.length === 0) {
-    return null; 
+    return null;
   }
 
   return (
@@ -82,7 +84,8 @@ export default function KitsSection({ sectionId }) {
           Escolha o kit perfeito para a sua festa
         </h2>
         <p className={styles.sectionSubtitle}>
-          Explore nossas opções cuidadosamente montadas e selecione o kit que combina com o seu evento.
+          Explore nossas opções cuidadosamente montadas e selecione o kit que
+          combina com o seu evento.
         </p>
       </header>
 
@@ -95,7 +98,9 @@ export default function KitsSection({ sectionId }) {
               <button
                 key={kit.id}
                 type="button"
-                className={`${styles.cardButton} ${isActive ? styles.active : ''}`}
+                className={`${styles.cardButton} ${
+                  isActive ? styles.active : ""
+                }`}
                 onClick={() => setSelectedKitId(kit.id)}
                 aria-pressed={isActive}
               >
@@ -107,7 +112,12 @@ export default function KitsSection({ sectionId }) {
 
                   <section className={styles.cardContent}>
                     <span className={styles.cardTheme}>{kit.theme}</span>
-                    <h3 className={styles.cardTitle}>{kit.name}</h3>
+                    <Link
+                      href={`/kits/${kit.id}`}
+                      style={{ textDecoration: "none", color: "inherit" }} // Para o link não ficar azul
+                    >
+                      <h3 className={styles.cardTitle}>{kit.name}</h3>
+                    </Link>
                     <p className={styles.cardDescription}>{kit.description}</p>
                     <span className={styles.cardPrice}>{kit.price}</span>
                   </section>
@@ -123,7 +133,9 @@ export default function KitsSection({ sectionId }) {
             <header className={styles.detailsHeader}>
               <span className={styles.detailsBadge}>Kit selecionado</span>
               <h3 className={styles.detailsTitle}>{selectedKit.name}</h3>
-              <p className={styles.detailsSubtitle}>{selectedKit.description}</p>
+              <p className={styles.detailsSubtitle}>
+                {selectedKit.description}
+              </p>
             </header>
 
             <ul className={styles.detailsList}>

@@ -1,10 +1,7 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import KitsSection from '../components/kits/KitsSection';
-import styles from './page.module.css';
-
-// 1. O ARRAY 'const kits = [...]' FOI REMOVIDO DESTE ARQUIVO.
-// Os dados agora são carregados pelo próprio KitsSection.
+import Image from "next/image";
+import Link from "next/link";
+import KitsSection from "../components/kits/KitsSection";
+import styles from "./page.module.css";
 
 export default function Home() {
   return (
@@ -16,7 +13,8 @@ export default function Home() {
             Kits completos de decoração para transformar a sua festa.
           </h1>
           <p className={styles.heroSubtitle}>
-            Escolha o kit ideal, reserve com facilidade e conte com a nossa equipe para entregar uma experiência memorável do início ao fim.
+            Escolha o kit ideal, reserve com facilidade e conte com a nossa
+            equipe para entregar uma experiência memorável do início ao fim.
           </p>
 
           <nav className={styles.heroActions} aria-label="Ações principais">
@@ -53,21 +51,24 @@ export default function Home() {
             <span className={styles.processStep}>1</span>
             <h3>Escolha o seu kit</h3>
             <p>
-              Explore as opções e selecione a composição ideal para o seu evento.
+              Explore as opções e selecione a composição ideal para o seu
+              evento.
             </p>
           </li>
           <li className={styles.processCard}>
             <span className={styles.processStep}>2</span>
             <h3>Reserve pelo site ou contato</h3>
             <p>
-              Envie seus dados, datas e preferências. Entraremos em contato rapidamente.
+              Envie seus dados, datas e preferências. Entraremos em contato
+              rapidamente.
             </p>
           </li>
           <li className={styles.processCard}>
             <span className={styles.processStep}>3</span>
             <h3>Receba e aproveite</h3>
             <p>
-              Cuidamos de tudo para que você viva o momento com tranquilidade e alegria.
+              Cuidamos de tudo para que você viva o momento com tranquilidade e
+              alegria.
             </p>
           </li>
         </ol>
